@@ -52,6 +52,16 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
   // Configure which asset libraries appear and in what order
   // ============================================================================
 
+  // The Variables panel counts as shown while its library covers it.
+  const isVariablesShown = () => {
+    const library = cesdk.panels.getState('ly.img.panel.variableLibrary');
+    return (
+      cesdk.panels.getState('ly.img.panel.variables').status === 'visible' ||
+      (library.status === 'visible' &&
+        library.parent === 'ly.img.panel.variables')
+    );
+  };
+
   // #region Dock Order
   cesdk.ui.setComponentOrder({ in: 'ly.img.dock' }, [
     // ============================
@@ -136,12 +146,46 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
       label: 'libraries.ly.img.vector.shape.label',
       entries: ['ly.img.vector.shape']
     },
+
+    // ============================
+    // Draw (pen tool)
+    // ============================
+    {
+      id: 'ly.img.vectorDraw.dock',
+      key: 'ly.img.vectorDraw'
+    },
     {
       id: 'ly.img.assetLibrary.dock',
       key: 'ly.img.sticker',
       icon: '@imgly/Sticker',
       label: 'libraries.ly.img.sticker.label',
       entries: ['ly.img.sticker']
+    },
+    {
+      id: 'ly.img.spacer',
+      key: 'ly.img.spacer'
+    },
+    {
+      id: 'ly.img.separator',
+      key: 'ly.img.separator.variables'
+    },
+    {
+      id: 'ly.img.assetLibrary.dock',
+      key: 'ly.img.variables',
+      icon: '@imgly/VariableDots',
+      label: 'panel.variables',
+      entries: [],
+      // Disabled while the Variables feature is not available, such as for the Adopter role.
+      isDisabled: () =>
+        cesdk.features.evaluate('ly.img.variables').status !== 'available',
+      isSelected: () => isVariablesShown(),
+      onClick: () => {
+        if (isVariablesShown()) {
+          cesdk.panels.close('ly.img.panel.variables');
+        } else {
+          cesdk.panels.open('ly.img.panel.variables');
+        }
+      }
     }
   ]);
   // #endregion
