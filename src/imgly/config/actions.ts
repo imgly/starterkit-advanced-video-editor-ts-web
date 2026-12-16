@@ -134,7 +134,6 @@ export function setupActions(cesdk: CreativeEditorSDK): void {
       URL.revokeObjectURL(blobURL);
     }
 
-    // Zoom to fit the first page after loading
     await cesdk.actions.run('zoom.toPage', { page: 'first' });
   });
   // #endregion
