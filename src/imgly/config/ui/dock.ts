@@ -39,7 +39,6 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
   // #region Dock Appearance
   cesdk.features.configure({
     'ly.img.dock': {
-      // Hide text labels under dock icons
       hideLabels: true,
       // Icon size: 'normal' or 'large'
       iconSize: 'normal'
@@ -131,6 +130,10 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
       icon: '@imgly/Audio',
       label: 'libraries.ly.img.audio.label',
       entries: ['ly.img.audio', 'ly.img.audio.upload']
+    },
+    {
+      id: 'ly.img.voiceover.dock',
+      key: 'ly.img.voiceover'
     },
     {
       id: 'ly.img.assetLibrary.dock',
